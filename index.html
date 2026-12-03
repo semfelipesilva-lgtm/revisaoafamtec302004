@@ -85,20 +85,27 @@ details code{background:#111;padding:1px 6px;border-radius:4px}
 .challenge .challenge-feedback.good{background:#173b25;color:#c8f7d4}
 .challenge .challenge-feedback.retry{background:#451719;color:#ffd0d0}
 .completion-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-
+input.who{margin-left:auto;width:auto;max-width:180px;padding:7px 10px;font-size:.88rem}
+#gate{position:fixed;inset:0;z-index:100;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto}
+.profiles{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.prof{width:140px;background:none;border:0;color:#bbb;cursor:pointer;font:inherit;font-size:1.05rem}
+.prof .av{width:130px;height:130px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:3.6rem;margin-bottom:8px;border:3px solid transparent}
+.prof:hover,.prof.sel{color:#fff}.prof:hover .av,.prof.sel .av{border-color:#fff}
+.gbox{margin-top:24px;width:min(320px,100%);text-align:left}.gbox .btn{width:100%;margin-top:10px}.gerr{color:#ff8a8a;min-height:1.4em;font-size:.9rem;margin-top:6px}
 footer{border-top:1px solid #292929;padding:22px 0;color:#777;font-size:.8rem;margin-top:35px}
 [hidden]{display:none!important}
-@media(max-width:650px){main{padding:0 16px 36px}.topbar{height:auto!important;min-height:62px;align-items:flex-start!important;flex-direction:column!important;gap:6px!important;padding:12px 0}.hero{margin:0 -16px 24px;padding:45px 16px 30px;min-height:310px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.movie{min-height:190px}.poster{height:105px}.poster .symbol{font-size:3rem}.g2{grid-template-columns:1fr}.catalog-head{align-items:flex-start;flex-direction:column}.modal-body{padding:0 18px 22px}}
+@media(max-width:650px){main{padding:0 16px 36px}.topbar{height:auto!important;min-height:62px;align-items:flex-start!important;flex-direction:column!important;gap:6px!important;padding:12px 0}input.who{margin-left:0}.hero{margin:0 -16px 24px;padding:45px 16px 30px;min-height:310px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.movie{min-height:190px}.poster{height:105px}.poster .symbol{font-size:3rem}.g2{grid-template-columns:1fr}.catalog-head{align-items:flex-start;flex-direction:column}.modal-body{padding:0 18px 22px}}
 </style></head><body><main>
 <header class="topbar"><div class="brand">SAEP<span>FLIX</span></div>
-<nav id="nav"><button data-t="t" class="on">Catálogo</button><button data-t="e">Exercícios</button><button data-t="c">Cartões</button><button data-t="q">Quiz</button><button data-t="k">Calculadoras</button></nav></header>
+<nav id="nav"><button data-t="t" class="on">Catálogo</button><button data-t="e">Exercícios</button><button data-t="c">Cartões</button><button data-t="q">Quiz</button><button data-t="k">Calculadoras</button><button data-t="p" hidden>Professor</button></nav><input class="who" id="who" placeholder="Seu nome" maxlength="30" aria-label="Seu nome"><button class="btn alt" id="swap">Trocar perfil</button></header>
 <div class="hero"><div class="hero-content"><div class="kicker">Coleção especial · preparação SAEP</div>
 <h1>Domine a<br> Eletrotécnica.</h1><div class="hero-meta">8 módulos · teoria, prática e desafios</div>
 <p>Uma maratona de revisão para Técnico em Eletrotécnica. Escolha um título do catálogo, reveja os conceitos e teste o que aprendeu.</p>
 <div class="hero-actions"><button class="btn red" onclick="document.getElementById('t').scrollIntoView({behavior:'smooth'})">▶ Explorar catálogo</button><button class="btn alt" onclick="document.querySelector('[data-t=q]').click()">Ver quiz</button></div></div></div>
-<section id="t"></section><section id="e" hidden></section><section id="c" hidden></section><section id="q" hidden></section><section id="k" hidden></section>
+<section id="t"></section><section id="e" hidden></section><section id="c" hidden></section><section id="q" hidden></section><section id="k" hidden></section><section id="p" hidden></section>
 <footer>SAEPFLIX · Revisão de conteúdos para Técnico em Eletrotécnica. Use os módulos, pratique e acompanhe sua evolução.</footer>
 </main>
+<div id="gate" role="dialog" aria-modal="true" aria-label="Escolha o perfil"><div class="brand" style="font-size:2.4rem;margin-bottom:6px">SAEP<span>FLIX</span></div><h1 style="margin:0 0 26px;font-weight:400;font-size:1.6rem">Quem está estudando?</h1><div class="profiles"><button class="prof" data-p="aluno"><div class="av" style="background:#214d70">🎓</div>Aluno</button><button class="prof" data-p="prof"><div class="av" style="background:#6e252b">🔒</div>Professor</button></div><div class="gbox" id="gbox"></div></div>
 <div class="overlay" id="topicOverlay" role="dialog" aria-modal="true" aria-labelledby="topicTitle"><div class="modal"><button class="close" id="closeTopic" aria-label="Fechar">×</button><div class="modal-banner"><h2 id="topicTitle"></h2></div><div class="modal-body" id="topicBody"></div></div></div>
 <script>
 const CARDS=[
@@ -145,7 +152,7 @@ const QS=[
 ];
 // tabs
 const nav=document.getElementById("nav");
-nav.onclick=e=>{const t=e.target.dataset.t;if(!t)return;[...nav.children].forEach(b=>b.classList.toggle("on",b===e.target));["t","e","c","q","k"].forEach(i=>document.getElementById(i).hidden=i!==t)};
+nav.onclick=e=>{const t=e.target.dataset.t;if(!t)return;[...nav.children].forEach(b=>b.classList.toggle("on",b===e.target));["t","e","c","q","k","p"].forEach(i=>document.getElementById(i).hidden=i!==t)};
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // flashcards
 let deck=sh(CARDS),ci=0,back=false;
@@ -289,4 +296,30 @@ const ok=Math.abs(v-x.a)<=Math.max(0.02*Math.abs(x.a),0.01);
 if(ok&&!x.done){hits++;x.done=1;document.getElementById("ht").textContent=hits}
 fb.innerHTML=ok?`✅ Correto! ${x.s} = <b>${r} ${x.u}</b>`:`❌ Confira o cálculo: ${x.s}. Resultado: <b>${r} ${x.u}</b>${x.u==="mm²"?" (adote a seção comercial acima)":""}`})}
 newEx();
+// nome do aluno (apenas personalização local, não é login)
+const who=document.getElementById("who");
+try{who.value=localStorage.getItem("saepflix_nome")||""}catch(e){}
+function greet(){const n=who.value.trim(),s=document.querySelector(".progress-top strong");if(s)s.textContent=n?`Jornada de ${n}`:"Minha jornada SAEP"}
+who.addEventListener("input",()=>{try{localStorage.setItem("saepflix_nome",who.value.trim())}catch(e){}greet()});
+greet();
+
+// perfis
+const PH="406fee45242ffa8e6fabc5603450dc1bb14df313c0eee0c1f1ee4d838dff0f30";
+const gate=document.getElementById("gate"),gb=document.getElementById("gbox");
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+function entrar(p){gate.hidden=true;document.body.style.overflow="";document.querySelector("[data-t=p]").hidden=p!=="prof";who.hidden=p==="prof";try{sessionStorage.setItem("saepflix_perfil",p)}catch(e){}window.scrollTo(0,0)}
+function escolher(p){
+ document.querySelectorAll(".prof").forEach(b=>b.classList.toggle("sel",b.dataset.p===p));
+ gb.innerHTML=p==="aluno"?`<label for="gn">Seu nome (opcional)</label><input id="gn" maxlength="30"><button class="btn red" id="gok">Entrar</button>`:`<label for="gp">Senha do professor</label><input id="gp" type="password" autocomplete="off"><div class="gerr" id="gerr" aria-live="polite"></div><button class="btn red" id="gok">Entrar</button>`;
+ if(p==="aluno"){document.getElementById("gn").value=who.value;document.getElementById("gok").onclick=()=>{who.value=document.getElementById("gn").value.trim();who.dispatchEvent(new Event("input"));entrar("aluno")}}
+ else{document.getElementById("gp").focus();document.getElementById("gok").onclick=async()=>{const e=document.getElementById("gerr");try{if(await sha(document.getElementById("gp").value)===PH)entrar("prof");else e.textContent="Senha incorreta."}catch(x){e.textContent="Não foi possível verificar a senha neste navegador."}}}}
+document.querySelectorAll(".prof").forEach(b=>b.onclick=()=>escolher(b.dataset.p));
+gb.onkeydown=e=>{if(e.key==="Enter"){const b=document.getElementById("gok");if(b)b.click()}};
+document.getElementById("swap").onclick=()=>{document.querySelector("[data-t=t]").click();gate.hidden=false;gb.innerHTML="";document.querySelectorAll(".prof").forEach(b=>b.classList.remove("sel"));document.body.style.overflow="hidden";try{sessionStorage.removeItem("saepflix_perfil")}catch(e){}};
+document.getElementById("p").innerHTML=`<div class="card"><h2 style="margin-top:0">Painel do professor</h2><p class="mut">Visível apenas no perfil Professor.</p></div>
+<div class="card"><b>Respostas dos desafios dos módulos</b><ol><li>10 A</li><li>Megôhmetro</li><li>11,2 A</li><li>4 tomadas</li><li>Trocar duas fases</li><li>Preditiva</li><li>Seccionamento</li><li>AND</li></ol></div>
+<div class="card"><b>Atenção ao gabarito oficial</b><p>No item SAEP_53226 (continuidade em motor ligado em estrela), o gabarito marca a alternativa C. Em estrela as bobinas estão ligadas entre si, então há continuidade entre R-S, S-T e R-T; só entre bobina e carcaça não pode haver. O correto seria a B. Esta revisão ensina a versão correta.</p></div>
+<div class="card"><b>Sobre a senha</b><p>A senha fica no código apenas como hash SHA-256. Isso afasta o acesso casual, mas não é segurança de verdade: quem sabe mexer no navegador consegue contornar. Para trocar a senha, gere o SHA-256 da nova senha e substitua o valor de PH no final do script.</p></div>`;
+let pf="";try{pf=sessionStorage.getItem("saepflix_perfil")||""}catch(e){}
+if(pf==="aluno"||pf==="prof")entrar(pf);else document.body.style.overflow="hidden";
 </script></body></html>
