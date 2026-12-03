@@ -1,46 +1,105 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Revisão SAEP – Eletrotécnica</title>
+<title>SAEPFLIX – Revisão de Eletrotécnica</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f7fb;--card:#fff;--tx:#14202e;--mut:#5a6878;--ac:#1f5fbf;--ac2:#f0a000;--ok:#1b8a4b;--bad:#c63a3a;--bd:#d9e0ea}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1620;--card:#18222f;--tx:#e8eef6;--mut:#9aa9bb;--ac:#6aa4ff;--ac2:#ffc247;--ok:#4cc884;--bad:#ff7b7b;--bd:#2a3748}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1620;--card:#18222f;--tx:#e8eef6;--mut:#9aa9bb;--ac:#6aa4ff;--ac2:#ffc247;--ok:#4cc884;--bad:#ff7b7b;--bd:#2a3748}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{color-scheme:dark;--bg:#080808;--panel:#181818;--panel2:#232323;--tx:#f5f5f1;--mut:#b3b3b3;--red:#e50914;--red2:#b20710;--gold:#f5c518;--ok:#46d369;--bad:#e50914;--bd:#333}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:8px 0 2px}.sub{color:var(--mut);margin:0 0 14px}
-nav{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
-nav button{flex:1;min-width:110px;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
-nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
-.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--ac);background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ac)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:1440px;margin:0 auto;padding:0 4vw 48px}
+header.topbar{height:68px;display:flex;align-items:center;gap:30px;position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#080808 75%,rgba(8,8,8,.88));}
+.brand{font-size:1.45rem;font-weight:900;letter-spacing:-1px;color:var(--red);white-space:nowrap}
+.brand span{color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:0 0 auto;padding:8px 13px;border:0;background:transparent;color:#ddd;border-radius:4px;font:inherit;font-size:.92rem;cursor:pointer}
+nav button:hover,nav button.on{color:#fff;background:var(--red);font-weight:700}
+.hero{min-height:350px;margin:0 -4vw 30px;padding:65px 4vw 42px;display:flex;align-items:flex-end;background:linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.78) 42%,rgba(0,0,0,.12) 100%),linear-gradient(0deg,#080808 0%,transparent 45%),radial-gradient(circle at 78% 35%,#6f1519 0,#321014 24%,#171717 58%,#080808 100%);position:relative;overflow:hidden}
+.hero:after{content:"⚡";position:absolute;right:12%;top:12%;font-size:clamp(9rem,25vw,21rem);font-weight:900;color:rgba(229,9,20,.18);transform:rotate(-12deg);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.kicker{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:12px 0}
+.hero p{color:#ddd;max-width:570px;margin:0 0 18px}
+.hero-meta{color:#bbb;font-size:.88rem;margin-bottom:10px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:4px;border:0;background:#fff;color:#111;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(.86)}
+.btn.alt{background:#454545;color:#fff}
+.btn.red{background:var(--red);color:#fff}
+section{min-height:180px}
+.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.catalog-head h2{font-size:1.35rem;margin:0}
+.catalog-head p{color:var(--mut);font-size:.85rem;margin:0}
+.movie-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:0 0 28px}
+.movie{min-height:215px;border:1px solid #292929;border-radius:5px;overflow:hidden;background:linear-gradient(145deg,#292929,#111);cursor:pointer;position:relative;transition:transform .18s,border-color .18s;display:flex;flex-direction:column;text-align:left;color:var(--tx);padding:0}
+.movie:hover{transform:scale(1.035);border-color:#777;z-index:2}
+.poster{height:124px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 75%)}
+.poster .symbol{font-size:4rem;font-weight:900;color:rgba(255,255,255,.85);text-shadow:0 5px 18px #000;position:relative}
+.poster .number{position:absolute;top:8px;left:10px;font-size:.72rem;font-weight:900;letter-spacing:1px;color:#fff}
+.movie-info{padding:11px 12px 13px}
+.movie-title{font-weight:800;font-size:.98rem;line-height:1.2;margin-bottom:6px}
+.movie-meta{font-size:.76rem;color:#aaa}
+.movie-tag{display:inline-block;color:#fff;background:#333;padding:2px 6px;border-radius:2px;font-size:.66rem;margin-top:7px}
+#t{padding-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:8px;padding:18px;margin-bottom:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.flip{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem;cursor:pointer;border:2px dashed var(--ac);border-radius:14px;padding:20px;background:var(--card)}
-.flip.back{border-style:solid;border-color:var(--ac2)}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
-.opt:hover{border-color:var(--ac)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
-.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
-.exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,var(--card));border-radius:6px}
+.flip{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem;cursor:pointer;border:2px dashed var(--red);border-radius:8px;padding:20px;background:var(--panel)}
+.flip.back{border-style:solid;border-color:var(--gold)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1px solid #444;border-radius:5px;background:#242424;color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover{border-color:#aaa}.opt.ok{border-color:var(--ok);background:#173b25}.opt.bad{border-color:var(--bad);background:#451719}
+.bar{height:7px;background:#333;border-radius:6px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--gold);background:#29251a;border-radius:4px}
 label{display:block;margin:8px 0 2px;color:var(--mut);font-size:.9rem}
-input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
-.res{margin-top:12px;font-size:1.25rem;font-weight:700;color:var(--ac)}
+input,select{width:100%;padding:9px;border:1px solid #555;border-radius:5px;background:#111;color:var(--tx);font:inherit}
+.res{margin-top:12px;font-size:1.25rem;font-weight:700;color:#fff}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mut{color:var(--mut);font-size:.9rem}
-details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700}details[open] summary{color:var(--ac);margin-bottom:8px}
+details{background:var(--panel);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details[open] summary{color:#ff5a60;margin-bottom:8px}
 details table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
-details td,details th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
-details code{background:var(--bg);padding:1px 6px;border-radius:5px}
+details td,details th{border:1px solid #444;padding:6px 8px;text-align:left}
+details code{background:#111;padding:1px 6px;border-radius:4px}
 .ex input{max-width:180px;display:inline-block}.fb{margin-top:8px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.modal{width:min(850px,100%);max-height:90vh;overflow:auto;background:#181818;border-radius:9px;box-shadow:0 20px 70px #000;position:relative}
+.modal-banner{padding:35px 28px 24px;background:linear-gradient(0deg,#181818,rgba(24,24,24,.1)),linear-gradient(120deg,#6b1016,#211313 65%,#101010);min-height:150px;display:flex;align-items:flex-end}
+.modal-banner h2{font-size:clamp(1.5rem,4vw,2.4rem);margin:0}
+.modal-body{padding:0 28px 28px}
+.close{position:absolute;right:14px;top:14px;border:0;border-radius:50%;width:36px;height:36px;background:#181818;color:#fff;font-size:1.3rem;cursor:pointer}
+
+.progress-wrap{background:#202020;border:1px solid #333;border-radius:8px;padding:15px 17px;margin:0 0 22px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px}
+.progress-top strong{font-size:.95rem}.progress-top span{color:#bbb;font-size:.82rem}
+.progress-track{height:9px;background:#3a3a3a;border-radius:10px;overflow:hidden}
+.progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b20710,#e50914);transition:width .3s}
+.movie.done .poster:after{content:"✓ CONCLUÍDO";position:absolute;right:8px;bottom:8px;background:#173b25;color:#a7f3bd;border:1px solid #46d369;border-radius:3px;padding:3px 6px;font-size:.62rem;font-weight:900;letter-spacing:.5px}
+.trailer{background:#242424;border-left:4px solid var(--red);padding:14px 16px;border-radius:4px;margin:16px 0}
+.trailer-label{font-size:.7rem;letter-spacing:1.6px;color:#ff777c;font-weight:900;margin-bottom:5px}
+.trailer p{margin:0 0 8px;color:#ddd}
+.trailer ul{margin:7px 0 0;padding-left:20px;color:#bbb}
+.challenge{background:#222;border:1px solid #444;border-radius:7px;padding:16px;margin:18px 0}
+.challenge h3{margin:0 0 7px;font-size:1.08rem}
+.challenge .challenge-feedback{margin-top:10px;padding:10px;border-radius:4px}
+.challenge .challenge-feedback.good{background:#173b25;color:#c8f7d4}
+.challenge .challenge-feedback.retry{background:#451719;color:#ffd0d0}
+.completion-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+
+footer{border-top:1px solid #292929;padding:22px 0;color:#777;font-size:.8rem;margin-top:35px}
+[hidden]{display:none!important}
+@media(max-width:650px){main{padding:0 16px 36px}.topbar{height:auto!important;min-height:62px;align-items:flex-start!important;flex-direction:column!important;gap:6px!important;padding:12px 0}.hero{margin:0 -16px 24px;padding:45px 16px 30px;min-height:310px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.movie{min-height:190px}.poster{height:105px}.poster .symbol{font-size:3rem}.g2{grid-template-columns:1fr}.catalog-head{align-items:flex-start;flex-direction:column}.modal-body{padding:0 18px 22px}}
 </style></head><body><main>
-<h1>⚡ Revisão SAEP – Técnico em Eletrotécnica</h1>
-<p class="sub">Cartões, quiz e calculadoras para estudar antes da prova.</p>
-<nav id="nav"><button data-t="t" class="on">Teoria</button><button data-t="e">Exercícios</button><button data-t="c">Cartões</button><button data-t="q">Quiz</button><button data-t="k">Calculadoras</button></nav>
+<header class="topbar"><div class="brand">SAEP<span>FLIX</span></div>
+<nav id="nav"><button data-t="t" class="on">Catálogo</button><button data-t="e">Exercícios</button><button data-t="c">Cartões</button><button data-t="q">Quiz</button><button data-t="k">Calculadoras</button></nav></header>
+<div class="hero"><div class="hero-content"><div class="kicker">Coleção especial · preparação SAEP</div>
+<h1>Domine a<br> Eletrotécnica.</h1><div class="hero-meta">8 módulos · teoria, prática e desafios</div>
+<p>Uma maratona de revisão para Técnico em Eletrotécnica. Escolha um título do catálogo, reveja os conceitos e teste o que aprendeu.</p>
+<div class="hero-actions"><button class="btn red" onclick="document.getElementById('t').scrollIntoView({behavior:'smooth'})">▶ Explorar catálogo</button><button class="btn alt" onclick="document.querySelector('[data-t=q]').click()">Ver quiz</button></div></div></div>
 <section id="t"></section><section id="e" hidden></section><section id="c" hidden></section><section id="q" hidden></section><section id="k" hidden></section>
+<footer>SAEPFLIX · Revisão de conteúdos para Técnico em Eletrotécnica. Use os módulos, pratique e acompanhe sua evolução.</footer>
 </main>
+<div class="overlay" id="topicOverlay" role="dialog" aria-modal="true" aria-labelledby="topicTitle"><div class="modal"><button class="close" id="closeTopic" aria-label="Fechar">×</button><div class="modal-banner"><h2 id="topicTitle"></h2></div><div class="modal-body" id="topicBody"></div></div></div>
 <script>
 const CARDS=[
 ["Unidades de tensão, corrente e resistência","Volt (V), Ampère (A) e Ohm (Ω), nessa ordem: U, I, R"],
@@ -132,7 +191,82 @@ const TEO=[
 ["7. Segurança: NR10 e NR35",`<p>Desenergização, em ordem: 1) seccionamento; 2) impedimento de reenergização; 3) constatação de ausência de tensão; 4) aterramento temporário; 5) proteção dos elementos energizados; 6) sinalização.</p><p>Trabalho acima de 2 m: cinto tipo paraquedista (NR35). Risco elétrico: luvas isolantes compatíveis com a tensão.</p>`],
 ["8. Eletrônica digital e história",`<ul><li><b>AND:</b> saída 1 só se todas as entradas forem 1.</li><li><b>OR:</b> saída 1 se alguma entrada for 1.</li><li><b>NOT:</b> inverte a entrada.</li><li><b>XOR:</b> saída 1 se as entradas forem diferentes.</li><li><b>Guerra das Correntes:</b> Edison (CC) contra Tesla e Westinghouse (CA).</li></ul>`]
 ];
-document.getElementById("t").innerHTML=TEO.map((x,i)=>`<details${i?"":" open"}><summary>${x[0]}</summary>${x[1]}</details>`).join("")+`<p class="mut">Depois da teoria, faça os exercícios e o quiz.</p>`;
+const movieStyles=[
+ ["01","U · I · R","#214d70","#101b2b","Ω"],
+ ["02","Medição","#4c2c66","#171020","V"],
+ ["03","Dimensionamento","#8a4a18","#26140c","∑"],
+ ["04","Plantas","#245b50","#0d211d","⌂"],
+ ["05","Acionamentos","#6e252b","#210d10","⚙"],
+ ["06","Confiabilidade","#4c5260","#17191f","↻"],
+ ["07","Segurança","#8b6517","#251b08","⚡"],
+ ["08","Lógica","#315a82","#101b2a","01"]
+];
+document.getElementById("t").innerHTML=
+`<div class="progress-wrap"><div class="progress-top"><strong>Minha jornada SAEP</strong><span id="progressLabel">0 de ${TEO.length} módulos concluídos</span></div><div class="progress-track"><i id="progressFill"></i></div></div>
+<div class="catalog-head"><div><h2>Continue estudando</h2><p>Selecione um módulo para abrir o conteúdo completo.</p></div><p>8 títulos disponíveis</p></div>
+<div class="movie-row">`+
+TEO.map((x,i)=>`<button class="movie" data-topic="${i}" style="--c1:${movieStyles[i][2]};--c2:${movieStyles[i][3]}">
+<div class="poster"><span class="number">SAEP ORIGINAL · ${movieStyles[i][0]}</span><span class="symbol">${movieStyles[i][4]}</span></div>
+<div class="movie-info"><div class="movie-title">${x[0].replace(/^\\d+\\. /,"")}</div><div class="movie-meta">${["Fundamentos elétricos","Instrumentos e diagnóstico","Cálculos e dimensionamento","Leitura de projetos","Partida e controle","Análise de falhas","Normas e prevenção","Portas lógicas"][i]}</div><span class="movie-tag">▶ ASSISTIR À REVISÃO</span></div></button>`).join("")+
+`</div><div class="catalog-head"><h2>Sua trilha de preparação</h2><p>Teoria → exercícios → quiz</p></div><p class="mut">Dica: assista aos módulos na ordem e depois pratique nas seções de Exercícios e Quiz.</p>`;
+const topicOverlay=document.getElementById("topicOverlay");
+const trailers=[
+ ["Neste episódio, você vai dominar a linguagem básica da eletricidade.","Tensão, corrente e resistência; potência ativa, reativa e aparente; prefixos e fórmulas fundamentais."],
+ ["Uma investigação sobre como medir sem cometer erros perigosos.","Multímetro e alicate amperímetro; megôhmetro, osciloscópio e termovisor; ligações corretas e testes."],
+ ["Da placa do equipamento ao dimensionamento do circuito.","Corrente monofásica e trifásica; fator de potência e rendimento; aterramento e escolha de seções."],
+ ["Aprenda a interpretar os símbolos que contam a história de uma instalação.","Alturas de tomadas; pontos de luz e circuitos; quantidade mínima de tomadas e contatos auxiliares."],
+ ["O painel de comando está pronto. Você sabe controlar a partida e o sentido do motor?","Selo e intertravamento; contatos NA e NF; sequência de fases e reversão do giro."],
+ ["Uma falha nunca aparece do nada: aprenda a investigar suas causas.","Manutenção corretiva, preventiva e preditiva; RCA, 5 Porquês, FTA e FMECA."],
+ ["Segurança não é detalhe: é procedimento, sequência e proteção.","Desenergização pela NR10; impedimento de reenergização; ausência de tensão, aterramento e NR35."],
+ ["Entre no universo dos sinais digitais e da história da eletricidade.","Portas AND, OR, NOT e XOR; corrente contínua e alternada; Guerra das Correntes."]
+];
+const challenges=[
+ {q:"Um equipamento de 2.200 W está ligado em 220 V. Qual é a corrente?",a:["5 A","10 A","20 A","30 A"],correct:1,why:"I = P / U = 2.200 / 220 = 10 A."},
+ {q:"Qual instrumento mede a resistência de isolação?",a:["Alicate amperímetro","Fasímetro","Megôhmetro","Osciloscópio"],correct:2,why:"O megôhmetro é usado para medir a resistência de isolação."},
+ {q:"Um motor trifásico tem potência de 7.350 W, tensão de 380 V, fp 1 e rendimento 100%. Use √3 ≈ 1,73. Corrente aproximada:",a:["5 A","11,2 A","19,3 A","33 A"],correct:1,why:"I = P / (V·√3·fp·η) = 7.350 / (380·1,73) ≈ 11,2 A."},
+ {q:"Em uma sala com 17 m de perímetro, considerando 1 tomada a cada 5 m ou fração, o mínimo é:",a:["3","4","5","6"],correct:1,why:"17 / 5 = 3,4. Como a fração conta, arredonda-se para cima: 4 tomadas."},
+ {q:"Para inverter o sentido de giro de um motor trifásico, deve-se:",a:["Trocar duas fases","Trocar fase e terra","Aumentar o disjuntor","Retirar o neutro"],correct:0,why:"A troca de duas fases altera a sequência e inverte o campo girante."},
+ {q:"Monitorar a temperatura de um equipamento para acompanhar sua condição é manutenção:",a:["Corretiva","Preventiva","Preditiva","Emergencial"],correct:2,why:"A manutenção preditiva acompanha a condição real do equipamento, por exemplo, por termografia ou sensores."},
+ {q:"Qual é a primeira etapa da sequência de desenergização da NR10?",a:["Aterramento temporário","Sinalização","Seccionamento","Constatação de ausência de tensão"],correct:2,why:"A sequência começa pelo seccionamento; depois vêm as demais etapas previstas."},
+ {q:"Qual porta lógica só fornece saída 1 quando todas as entradas são 1?",a:["OR","XOR","NOT","AND"],correct:3,why:"Na porta AND, todas as entradas precisam estar em nível lógico 1 para a saída ser 1."}
+];
+const completedModules=new Set();
+try{JSON.parse(localStorage.getItem("saepflix_completed")||"[]").forEach(n=>{if(Number.isInteger(n)&&n>=0&&n<TEO.length)completedModules.add(n)})}catch(e){}
+function saveProgress(){try{localStorage.setItem("saepflix_completed",JSON.stringify([...completedModules]))}catch(e){}}
+function updateProgress(){
+ const count=completedModules.size, label=document.getElementById("progressLabel"),fill=document.getElementById("progressFill");
+ if(label)label.textContent=`${count} de ${TEO.length} módulos concluídos`;
+ if(fill)fill.style.width=(count/TEO.length*100)+"%";
+ document.querySelectorAll(".movie[data-topic]").forEach(b=>b.classList.toggle("done",completedModules.has(+b.dataset.topic)));
+}
+function openTopic(i){
+ const x=TEO[i],body=document.getElementById("topicBody"),done=completedModules.has(i),ch=challenges[i];
+ document.getElementById("topicTitle").textContent=x[0];
+ body.innerHTML=`<div class="trailer"><div class="trailer-label">▶ TRAILER DO MÓDULO · 30 SEGUNDOS</div><p>${trailers[i][0]}</p><ul><li>${trailers[i][1]}</li></ul></div>
+ <div class="catalog-head"><h3>O conteúdo do episódio</h3><span class="movie-tag">MÓDULO ${String(i+1).padStart(2,"0")}</span></div>${x[1]}
+ <div class="challenge" id="moduleChallenge"><h3>🎯 Desafio do módulo</h3><p>${ch.q}</p><div id="challengeOptions">${ch.a.map((a,j)=>`<button class="opt" data-answer="${j}">${a}</button>`).join("")}</div><div id="challengeFeedback" aria-live="polite"></div></div>
+ <div class="completion-row"><button class="btn red" id="completeTopic">${done?"✓ Módulo concluído":"Marcar módulo como concluído"}</button><button class="btn alt" id="nextTopic">Próximo módulo →</button><button class="btn alt" id="toExercises">Ir para exercícios</button></div>`;
+ body.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{
+  const chosen=+b.dataset.answer,feedback=document.getElementById("challengeFeedback");
+  body.querySelectorAll("[data-answer]").forEach(opt=>{opt.disabled=true;if(+opt.dataset.answer===ch.correct)opt.classList.add("ok")});
+  if(chosen!==ch.correct)b.classList.add("bad");
+  feedback.className="challenge-feedback "+(chosen===ch.correct?"good":"retry");
+  feedback.textContent=(chosen===ch.correct?"✓ Muito bem! ":"✕ Ainda não. ")+ch.why;
+ });
+ document.getElementById("completeTopic").onclick=()=>{
+  completedModules.add(i);saveProgress();updateProgress();
+  const button=document.getElementById("completeTopic");button.textContent="✓ Módulo concluído";
+ };
+ document.getElementById("nextTopic").onclick=()=>openTopic((i+1)%TEO.length);
+ document.getElementById("toExercises").onclick=()=>{topicOverlay.classList.remove("show");document.body.style.overflow="";document.querySelector('[data-t=e]').click()};
+ topicOverlay.classList.add("show");document.body.style.overflow="hidden";
+}
+document.getElementById("t").addEventListener("click",e=>{const b=e.target.closest("[data-topic]");if(b)openTopic(+b.dataset.topic)});
+updateProgress();
+function closeTopic(){topicOverlay.classList.remove("show");document.body.style.overflow=""}
+document.getElementById("closeTopic").onclick=closeTopic;
+topicOverlay.addEventListener("click",e=>{if(e.target===topicOverlay)closeTopic()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTopic()});
 // exercícios
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const GEN=[
