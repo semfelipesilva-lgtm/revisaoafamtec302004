@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revisão SAEP – Eletrotécnica</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f7fb;--card:#fff;--tx:#14202e;--mut:#5a6878;--ac:#1f5fbf;--ac2:#f0a000;--ok:#1b8a4b;--bad:#c63a3a;--bd:#d9e0ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1620;--card:#18222f;--tx:#e8eef6;--mut:#9aa9bb;--ac:#6aa4ff;--ac2:#ffc247;--ok:#4cc884;--bad:#ff7b7b;--bd:#2a3748}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1620;--card:#18222f;--tx:#e8eef6;--mut:#9aa9bb;--ac:#6aa4ff;--ac2:#ffc247;--ok:#4cc884;--bad:#ff7b7b;--bd:#2a3748}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px}.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+nav button{flex:1;min-width:110px;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--ac);background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flip{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem;cursor:pointer;border:2px dashed var(--ac);border-radius:14px;padding:20px;background:var(--card)}
+.flip.back{border-style:solid;border-color:var(--ac2)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--ac)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,var(--card));border-radius:6px}
+label{display:block;margin:8px 0 2px;color:var(--mut);font-size:.9rem}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.res{margin-top:12px;font-size:1.25rem;font-weight:700;color:var(--ac)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mut{color:var(--mut);font-size:.9rem}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details[open] summary{color:var(--ac);margin-bottom:8px}
+details table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+details td,details th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+details code{background:var(--bg);padding:1px 6px;border-radius:5px}
+.ex input{max-width:180px;display:inline-block}.fb{margin-top:8px}
+</style></head><body><main>
+<h1>⚡ Revisão SAEP – Técnico em Eletrotécnica</h1>
+<p class="sub">Cartões, quiz e calculadoras para estudar antes da prova.</p>
+<nav id="nav"><button data-t="t" class="on">Teoria</button><button data-t="e">Exercícios</button><button data-t="c">Cartões</button><button data-t="q">Quiz</button><button data-t="k">Calculadoras</button></nav>
+<section id="t"></section><section id="e" hidden></section><section id="c" hidden></section><section id="q" hidden></section><section id="k" hidden></section>
+</main>
+<script>
+const CARDS=[
+["Unidades de tensão, corrente e resistência","Volt (V), Ampère (A) e Ohm (Ω), nessa ordem: U, I, R"],
+["Fórmula da potência monofásica","P = U · I, logo I = P / U"],
+["Instrumento para medir corrente sem desligar o circuito","Alicate amperímetro"],
+["Instrumento para medir isolação","Megôhmetro"],
+["Instrumento para achar pontos quentes (preditiva)","Termovisor (câmera térmica)"],
+["Instrumento que mostra a forma de onda","Osciloscópio"],
+["Tensão se mede em…, corrente se mede em…","Tensão em paralelo; corrente em série (ou com alicate)"],
+["Multímetro em função corrente, medindo tensão na tomada","Curto-circuito: o medidor pode ser danificado"],
+["Multímetro em função tensão, ligado em série para medir corrente","Marca a tensão da rede (alta resistência interna, quase abre o circuito)"],
+["Tomada: triângulo branco, meio preto, preto","Baixa 300 mm; média 1300 mm; alta 2000 mm"],
+["Contato NA e NF: numeração","NA = 13-14; NF = 11-12"],
+["Inverter o sentido de giro de motor trifásico","Trocar duas fases quaisquer"],
+["Contato NA de K1 em série no ramal de K2","K2 só liga se K1 estiver ligado (sequência)"],
+["Tipos de manutenção","Corretiva: após a falha. Preventiva: planejada. Preditiva: por monitoramento"],
+["5 Porquês","Técnica de RCA (análise de causa raiz)"],
+["Primeiro passo da desenergização (NR10)","Seccionamento; depois impedimento, ausência de tensão, aterramento, proteção, sinalização"],
+["EPI para trabalho em altura (acima de 2 m)","Cinto de segurança tipo paraquedista"],
+["Capacitor de 15 kvar","Potência reativa (Q)"],
+["Corrente do motor trifásico","I = P / (V · √3 · fp · η), com 1 CV = 735 W"],
+["Condutor de aterramento","S = Icc · √t / K, arredondando para a seção comercial acima"],
+["Porta lógica AND","Saída 1 só se todas as entradas forem 1"],
+["Guerra das Correntes","Edison (CC) contra Tesla e Westinghouse (CA)"]
+];
+const QS=[
+["Corrente de um equipamento de 1270 W em 127 V:",["5 A","10 A","127 A","1397 A"],1,"I = P / U = 1270 / 127 = 10 A."],
+["Lâmpada de 36 W em 12 V. Corrente em mA:",["3 mA","30 mA","300 mA","3000 mA"],3,"I = 3 A = 3000 mA."],
+["Instrumento para medir corrente sem desligar a rede:",["Capacímetro","Megôhmetro","Alicate amperímetro","TTR"],2,"O alicate envolve o condutor, sem abrir o circuito."],
+["Tomada de chuveiro a 2 m de altura (NBR 5444):",["Triângulo branco","Triângulo preto","Triângulo em quadrado","Triângulo meio preto"],1,"Preto = alta (2000 mm)."],
+["Multímetro em função corrente, medindo tensão numa tomada:",["Marca zero","Marca a corrente","Marca a tensão","Pode ser danificado"],3,"Fica em curto-circuito."],
+["Medindo frequência com o multímetro em tensão alternada:",["Marca zero","Marca a frequência","Queima","Marca a tensão alternada"],3,"Ele só mede a grandeza em que está configurado."],
+["Teste de continuidade em motor sem falha (estrela):",["Apita entre bobinas e na carcaça","Apita entre bobinas, não na carcaça","Não apita em nada","Apita só na carcaça"],1,"Bobinas se conectam entre si. Bobina-carcaça com continuidade indica falha de isolamento."],
+["Motor gira ao contrário. A correção é:",["Trocar duas fases","Trocar terra com fase S","Ajustar o relé térmico","Conectar como está"],0,"Permutar duas fases inverte o campo girante."],
+["Ponto de luz em planta é representado por:",["Um círculo","Dois círculos","Triângulo","Quadrado com diagonal"],0,"Círculo, com letra de comando e número do circuito."],
+["Monitorar a temperatura continuamente por sensores é manutenção:",["Corretiva","Preditiva","Reativa","Nenhuma"],1,"Acompanha a condição do equipamento."],
+["Reparar máquinas já quebradas guardadas no almoxarifado:",["Preventiva","Preditiva","Corretiva","Inspeção"],2,"Corretiva: o equipamento já está com defeito."],
+["Disjuntor aquecendo, com terminais frouxos e marcas de arco:",["Aumentar a corrente nominal","Só limpar com spray","Substituir por igual e reapertar","Instalar outro em paralelo"],2,"Troca por mesma corrente nominal e torque correto."],
+["Próximo passo NR10 em desenergização:",["Aterramento","Medir tensão","Seccionamento","Sinalizar"],2,"Primeiro seccionar e só depois os demais passos."],
+["Chuveiro de 6600 W em 220 V consome:",["15 A","22 A","30 A","44 A"],2,"I = 6600 / 220 = 30 A."],
+["Contato NF de um contator é numerado:",["13-14","11-12","A1-A2","95-96"],1,"NF é 11-12; NA é 13-14."],
+["Sala com 17 m de perímetro (1 tomada por 5 m ou fração):",["3","4","5","6"],1,"17 / 5 = 3,4, e a fração conta: 4 tomadas."]
+];
+// tabs
+const nav=document.getElementById("nav");
+nav.onclick=e=>{const t=e.target.dataset.t;if(!t)return;[...nav.children].forEach(b=>b.classList.toggle("on",b===e.target));["t","e","c","q","k"].forEach(i=>document.getElementById(i).hidden=i!==t)};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// flashcards
+let deck=sh(CARDS),ci=0,back=false;
+function drawC(){const el=document.getElementById("c");el.innerHTML=`<div class="mut">Cartão ${ci+1} de ${deck.length} · toque para virar</div><div class="bar"><i style="width:${(ci+1)/deck.length*100}%"></i></div><div class="flip ${back?"back":""}" id="fl">${back?deck[ci][1]:deck[ci][0]}</div><div class="row" style="margin-top:12px"><button class="btn alt" id="pv">← Anterior</button><button class="btn" id="nx">Próximo →</button><button class="btn alt" id="sf">Embaralhar</button></div>`;
+fl.onclick=()=>{back=!back;drawC()};pv.onclick=()=>{ci=(ci+deck.length-1)%deck.length;back=false;drawC()};nx.onclick=()=>{ci=(ci+1)%deck.length;back=false;drawC()};sf.onclick=()=>{deck=sh(CARDS);ci=0;back=false;drawC()}}
+drawC();
+// quiz
+let qs,qi,sc,done;
+function startQ(){qs=sh(QS);qi=0;sc=0;done=false;drawQ()}
+function drawQ(){const el=document.getElementById("q");
+if(qi>=qs.length){const p=Math.round(sc/qs.length*100);el.innerHTML=`<div class="card"><h2>Resultado: ${sc} de ${qs.length} (${p}%)</h2><p>${p>=80?"Excelente! Você está pronto(a). 🎉":p>=60?"Bom caminho. Revise os cartões dos erros.":"Vale voltar aos cartões e tentar de novo."}</p><button class="btn" id="rs">Refazer</button></div>`;rs.onclick=startQ;return}
+const q=qs[qi],ord=sh(q[1].map((t,i)=>[t,i]));
+el.innerHTML=`<div class="mut">Pergunta ${qi+1} de ${qs.length} · acertos: ${sc}</div><div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><div class="card"><b>${q[0]}</b><div id="os"></div><div id="ex"></div></div>`;
+const os=document.getElementById("os");
+ord.forEach(([t,i])=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{if(done)return;done=true;const ok=i===q[2];if(ok)sc++;[...os.children].forEach((c,k)=>{if(ord[k][1]===q[2])c.classList.add("ok")});if(!ok)b.classList.add("bad");document.getElementById("ex").innerHTML=`<div class="exp">${ok?"✅ Correto! ":"❌ Não foi dessa vez. "}${q[3]}</div><div style="margin-top:10px"><button class="btn" id="go">${qi+1<qs.length?"Próxima":"Ver resultado"}</button></div>`;go.onclick=()=>{qi++;done=false;drawQ()}};os.appendChild(b)})}
+startQ();
+// calculators
+const K=document.getElementById("k");
+K.innerHTML=`
+<div class="card"><b>Corrente monofásica (I = P / U)</b><div class="g2"><div><label>Potência (W)</label><input id="a1" type="number" value="6600"></div><div><label>Tensão (V)</label><input id="a2" type="number" value="220"></div></div><div class="res" id="r1"></div></div>
+<div class="card"><b>Motor trifásico</b><div class="g2"><div><label>Potência (CV)</label><input id="b1" type="number" value="10"></div><div><label>Tensão (V)</label><input id="b2" type="number" value="380"></div><div><label>Fator de potência</label><input id="b3" type="number" step="0.01" value="0.8"></div><div><label>Rendimento (%)</label><input id="b4" type="number" value="90"></div><div><label>Fator de serviço</label><input id="b5" type="number" step="0.01" value="1.15"></div></div><div class="res" id="r2"></div><div class="mut">Para o disjuntor-motor, escolha a faixa de ajuste que contém a corrente com FS.</div></div>
+<div class="card"><b>Condutor de aterramento (S = Icc · √t / K)</b><div class="g2"><div><label>Icc (kA)</label><input id="c1" type="number" value="12"></div><div><label>Tempo (s)</label><input id="c2" type="number" step="0.1" value="0.5"></div><div><label>K</label><input id="c3" type="number" value="115"></div></div><div class="res" id="r3"></div><div class="mut">Adote a seção comercial imediatamente acima (35, 50, 70, 95, 120 mm²).</div></div>
+<div class="card"><b>Conversor de prefixos</b><div class="g2"><div><label>Valor</label><input id="d1" type="number" value="5500"></div><div><label>Conversão</label><select id="d2"><option value="0.001">W → kW (÷1000)</option><option value="1000">kW → W (×1000)</option><option value="0.001">mA → A (÷1000)</option><option value="1000">A → mA (×1000)</option></select></div></div><div class="res" id="r4"></div></div>`;
+const g=i=>parseFloat(document.getElementById(i).value);
+const f=x=>isFinite(x)?(Math.round(x*100)/100).toString().replace(".",","):"–";
+function calc(){
+r1.textContent="I = "+f(g("a1")/g("a2"))+" A";
+const P=g("b1")*735,I=P/(g("b2")*Math.sqrt(3)*g("b3")*g("b4")/100);
+r2.textContent="I = "+f(I)+" A · com FS: "+f(I*g("b5"))+" A";
+const S=g("c1")*1000*Math.sqrt(g("c2"))/g("c3");
+r3.textContent="S ≥ "+f(S)+" mm²";
+r4.textContent="= "+f(g("d1")*parseFloat(d2.value));
+}
+K.addEventListener("input",calc);calc();
+// teoria
+const TEO=[
+["1. Grandezas, unidades e prefixos",`<table><tr><th>Grandeza</th><th>Símbolo</th><th>Unidade</th></tr><tr><td>Tensão</td><td>U ou V</td><td>Volt (V)</td></tr><tr><td>Corrente</td><td>I</td><td>Ampère (A)</td></tr><tr><td>Resistência</td><td>R</td><td>Ohm (Ω)</td></tr><tr><td>Potência ativa</td><td>P</td><td>Watt (W)</td></tr><tr><td>Potência reativa</td><td>Q</td><td>var (kvar)</td></tr><tr><td>Potência aparente</td><td>S</td><td>VA (kVA)</td></tr><tr><td>Frequência</td><td>f</td><td>Hertz (Hz)</td></tr></table><p>Prefixos: <b>k</b> = 1000 e <b>m</b> = 1/1000. Exemplo: 5500 W = 5,5 kW; 25 A = 0,025 kA; 3 A = 3000 mA.</p><p>Fórmulas: <code>U = R·I</code>, <code>P = U·I</code>, <code>I = P/U</code>. O disjuntor é especificado pela <b>corrente</b>. Capacitor de correção de fator de potência é dado em <b>kvar</b>.</p>`],
+["2. Instrumentos e medição",`<table><tr><th>Instrumento</th><th>Uso</th></tr><tr><td>Multímetro</td><td>Tensão, corrente, resistência, continuidade</td></tr><tr><td>Alicate amperímetro</td><td>Corrente sem desligar o circuito</td></tr><tr><td>Megôhmetro</td><td>Resistência de isolação</td></tr><tr><td>Osciloscópio</td><td>Forma de onda e frequência</td></tr><tr><td>Termovisor</td><td>Pontos quentes (preditiva)</td></tr><tr><td>Fasímetro</td><td>Sequência de fases</td></tr><tr><td>TTR</td><td>Relação de transformação</td></tr></table><p><b>Tensão:</b> em paralelo. <b>Corrente:</b> em série.</p><ul><li>Medir tensão com o multímetro em função corrente: curto-circuito, o medidor pode ser danificado.</li><li>Medir corrente em série com o multímetro em tensão: marca a tensão da rede.</li><li>Medir frequência com o multímetro em tensão: marca a tensão.</li><li>Continuidade em motor sem falha: apita entre bobinas ligadas; <b>não</b> apita entre bobina e carcaça.</li></ul>`],
+["3. Cálculos de projeto",`<p><b>Motor trifásico:</b> <code>I = P / (V·√3·fp·η)</code>, com P em W e 1 CV = 735 W. Para o disjuntor-motor, multiplique pelo fator de serviço e escolha a faixa de ajuste que contém o valor.</p><p><b>Chuveiro:</b> calcule I = P/U, escolha o cabo com corrente admissível maior que I e o disjuntor entre I e a capacidade do cabo. O disjuntor protege o cabo.</p><p><b>Aterramento:</b> <code>S = Icc·√t / K</code>. Adote sempre a seção comercial imediatamente acima.</p>`],
+["4. Simbologia e projeto",`<p><b>Tomadas (NBR 5444):</b> triângulo branco = baixa (300 mm); meio preto = média (1300 mm); preto = alta (2000 mm).</p><p><b>Ponto de luz:</b> círculo com a letra do comando e o número do circuito. Traços no eletroduto indicam fase, neutro, retorno e terra.</p><p><b>NBR 5410 (TUG):</b> até 6 m²: 1 tomada. Salas e dormitórios: 1 a cada 5 m de perímetro (ou fração). Cozinhas e áreas de serviço: 1 a cada 3,5 m (ou fração). Banheiro: 1 junto ao lavatório, a 60 cm do boxe.</p><p><b>Contatos:</b> NA = 13-14; NF = 11-12; bobina = A1-A2.</p>`],
+["5. Comandos elétricos",`<ul><li><b>Selo:</b> contato NA do próprio contator em paralelo com a botoeira de partida.</li><li><b>Intertravamento:</b> contato auxiliar de outro contator em série. NF impede acionamento simultâneo; NA impõe sequência.</li><li><b>Inverter o giro:</b> trocar duas fases. Nunca mexer no aterramento.</li><li><b>Fasímetro:</b> verifica a sequência de fases antes de ligar o motor.</li></ul>`],
+["6. Manutenção",`<table><tr><th>Tipo</th><th>Quando</th></tr><tr><td>Corretiva</td><td>Depois da falha</td></tr><tr><td>Preventiva</td><td>Planejada, por intervalos</td></tr><tr><td>Preditiva</td><td>Monitorando a condição (termografia, sensores)</td></tr></table><p><b>RCA e 5 Porquês:</b> buscam a causa raiz. <b>FTA:</b> árvore de falhas. <b>FMECA:</b> modos de falha e criticidade.</p><p>Disjuntor aquecendo com terminal frouxo e arco: substituir por igual (mesma corrente nominal) e reapertar com o torque especificado.</p>`],
+["7. Segurança: NR10 e NR35",`<p>Desenergização, em ordem: 1) seccionamento; 2) impedimento de reenergização; 3) constatação de ausência de tensão; 4) aterramento temporário; 5) proteção dos elementos energizados; 6) sinalização.</p><p>Trabalho acima de 2 m: cinto tipo paraquedista (NR35). Risco elétrico: luvas isolantes compatíveis com a tensão.</p>`],
+["8. Eletrônica digital e história",`<ul><li><b>AND:</b> saída 1 só se todas as entradas forem 1.</li><li><b>OR:</b> saída 1 se alguma entrada for 1.</li><li><b>NOT:</b> inverte a entrada.</li><li><b>XOR:</b> saída 1 se as entradas forem diferentes.</li><li><b>Guerra das Correntes:</b> Edison (CC) contra Tesla e Westinghouse (CA).</li></ul>`]
+];
+document.getElementById("t").innerHTML=TEO.map((x,i)=>`<details${i?"":" open"}><summary>${x[0]}</summary>${x[1]}</details>`).join("")+`<p class="mut">Depois da teoria, faça os exercícios e o quiz.</p>`;
+// exercícios
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const GEN=[
+()=>{const P=pick([1200,1500,2200,3300,4400,5500]),U=pick([127,220]);return{q:`Um equipamento de ${P} W é ligado em ${U} V. Qual a corrente?`,a:P/U,u:"A",s:`I = P / U = ${P} / ${U}`}},
+()=>{const c=pick([3,5,7.5,10,15]),n=pick([85,90]),fp=pick([0.8,0.85]),I=c*735/(380*Math.sqrt(3)*fp*n/100);return{q:`Motor trifásico de ${c} CV em 380 V, fp ${fp}, rendimento ${n}%. Corrente nominal? (1 CV = 735 W)`,a:I,u:"A",s:`I = ${c}·735 / (380·√3·${fp}·${n/100})`}},
+()=>{const c=pick([6,8,10,12]),t=pick([0.5,1]),S=c*1000*Math.sqrt(t)/115;return{q:`Icc = ${c} kA, t = ${t} s, K = 115. Seção mínima calculada do condutor de aterramento?`,a:S,u:"mm²",s:`S = ${c*1000}·√${t} / 115`}},
+()=>{const w=pick([3.3,5.5,7.5,2.2]);return{q:`Converta ${String(w).replace(".",",")} kW em watts.`,a:w*1000,u:"W",s:`${w} × 1000`}},
+()=>{const P=pick([4400,5500,6600,7500]),I=P/220;return{q:`Chuveiro de ${P} W em 220 V. Qual a corrente do circuito?`,a:I,u:"A",s:`I = ${P} / 220`}},
+()=>{const per=pick([12,14,17,19,22]),d=pick([[5,"sala"],[3.5,"cozinha"]]);return{q:`${d[1][0].toUpperCase()+d[1].slice(1)} com ${per} m de perímetro (1 tomada a cada ${String(d[0]).replace(".",",")} m ou fração). Quantas tomadas no mínimo?`,a:Math.ceil(per/d[0]),u:"tomadas",s:`${per} / ${d[0]} = ${(per/d[0]).toFixed(2)}, e a fração conta: arredonde para cima`}},
+()=>{const m=pick([250,450,800,1500]);return{q:`Converta ${m} mA em ampères.`,a:m/1000,u:"A",s:`${m} ÷ 1000`}}
+];
+let exs=[],hits=0;
+function newEx(){exs=GEN.map(g=>g());hits=0;drawE()}
+function drawE(){const el=document.getElementById("e");
+el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="mut">Acertos: <b id="ht">${hits}</b> de ${exs.length}</span><button class="btn alt" id="ne">Novos números</button></div>`+exs.map((x,i)=>`<div class="card ex"><b>${i+1}.</b> ${x.q}<div style="margin-top:8px"><input id="i${i}" inputmode="decimal" placeholder="resposta"> ${x.u} <button class="btn" data-i="${i}">Verificar</button></div><div class="fb" id="f${i}"></div></div>`).join("");
+ne.onclick=newEx;
+el.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,x=exs[i],v=parseFloat(document.getElementById("i"+i).value.replace(",",".")),fb=document.getElementById("f"+i),r=f(x.a);
+if(isNaN(v)){fb.textContent="Digite um número.";return}
+const ok=Math.abs(v-x.a)<=Math.max(0.02*Math.abs(x.a),0.01);
+if(ok&&!x.done){hits++;x.done=1;document.getElementById("ht").textContent=hits}
+fb.innerHTML=ok?`✅ Correto! ${x.s} = <b>${r} ${x.u}</b>`:`❌ Confira o cálculo: ${x.s}. Resultado: <b>${r} ${x.u}</b>${x.u==="mm²"?" (adote a seção comercial acima)":""}`})}
+newEx();
+</script></body></html>
